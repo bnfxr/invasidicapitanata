@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T06:53:10",
+  "generated_at": "2026-12-10T20:58:13",
   "stats": {
     "Occhito": {
-      "points": 3252,
+      "points": 3253,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-09",
+      "last_date": "2026-12-10",
       "latest_level_m": 181.23,
       "latest_available_m3": 90051280.0,
       "level_min": {
@@ -15,7 +15,7 @@
         "value": 194.6,
         "date": "2023-05-25"
       },
-      "level_avg": 184.54,
+      "level_avg": 184.53,
       "volume_min": {
         "value": 26666340.0,
         "date": "2024-12-21"
@@ -24,13 +24,13 @@
         "value": 241920600.0,
         "date": "2023-05-25"
       },
-      "volume_avg": 126432865.54,
+      "volume_avg": 126421681.53,
       "latest_pct_usable": 36.0
     },
     "Capacciotti": {
-      "points": 3251,
+      "points": 3252,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-09",
+      "last_date": "2026-12-10",
       "latest_level_m": 171.35,
       "latest_available_m3": 9239200.0,
       "level_min": {
@@ -50,15 +50,15 @@
         "value": 48211900.0,
         "date": "2023-06-27"
       },
-      "volume_avg": 24939325.83,
+      "volume_avg": 24934497.99,
       "latest_pct_usable": 19.2
     },
     "Capaccio": {
-      "points": 3248,
+      "points": 3249,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-09",
-      "latest_level_m": 142.08,
-      "latest_available_m3": 6232000.0,
+      "last_date": "2026-12-10",
+      "latest_level_m": 142.07,
+      "latest_available_m3": 6215500.0,
       "level_min": {
         "value": 137.39,
         "date": "2024-12-13"
@@ -76,13 +76,13 @@
         "value": 19116000.0,
         "date": "2026-04-05"
       },
-      "volume_avg": 7159508.98,
-      "latest_pct_usable": 37.1
+      "volume_avg": 7159218.43,
+      "latest_pct_usable": 37.0
     },
     "Osento": {
-      "points": 3248,
+      "points": 3249,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-09",
+      "last_date": "2026-12-10",
       "latest_level_m": 435.6,
       "latest_available_m3": 1120000.0,
       "level_min": {
@@ -102,7 +102,7 @@
         "value": 17100000.0,
         "date": "2023-06-27"
       },
-      "volume_avg": 6295696.64,
+      "volume_avg": 6294103.14,
       "latest_pct_usable": 6.5
     }
   }
