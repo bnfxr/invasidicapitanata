@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T20:35:16",
+  "generated_at": "2026-12-22T21:58:38",
   "stats": {
     "Occhito": {
-      "points": 3261,
+      "points": 3265,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-18",
-      "latest_level_m": 181.23,
-      "latest_available_m3": 90051280.0,
+      "last_date": "2026-12-22",
+      "latest_level_m": 181.58,
+      "latest_available_m3": 93493880.0,
       "level_min": {
         "value": 173.19,
         "date": "2024-12-21"
@@ -15,7 +15,7 @@
         "value": 194.6,
         "date": "2023-05-25"
       },
-      "level_avg": 184.53,
+      "level_avg": 184.52,
       "volume_min": {
         "value": 26666340.0,
         "date": "2024-12-21"
@@ -24,15 +24,15 @@
         "value": 241920600.0,
         "date": "2023-05-25"
       },
-      "volume_avg": 126332516.71,
-      "latest_pct_usable": 36.0
+      "volume_avg": 126289634.55,
+      "latest_pct_usable": 37.4
     },
     "Capacciotti": {
-      "points": 3260,
+      "points": 3264,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-18",
-      "latest_level_m": 171.4,
-      "latest_available_m3": 9293400.0,
+      "last_date": "2026-12-22",
+      "latest_level_m": 171.45,
+      "latest_available_m3": 9347600.0,
       "level_min": {
         "value": 162.5,
         "date": "2024-08-17"
@@ -41,7 +41,7 @@
         "value": 191.25,
         "date": "2023-06-27"
       },
-      "level_avg": 180.06,
+      "level_avg": 180.05,
       "volume_min": {
         "value": 2026200.0,
         "date": "2024-08-17"
@@ -50,15 +50,15 @@
         "value": 48211900.0,
         "date": "2023-06-27"
       },
-      "volume_avg": 24896031.8,
-      "latest_pct_usable": 19.4
+      "volume_avg": 24876944.14,
+      "latest_pct_usable": 19.5
     },
     "Capaccio": {
-      "points": 3257,
+      "points": 3261,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-18",
-      "latest_level_m": 142.04,
-      "latest_available_m3": 6166000.0,
+      "last_date": "2026-12-22",
+      "latest_level_m": 142.05,
+      "latest_available_m3": 6182500.0,
       "level_min": {
         "value": 137.39,
         "date": "2024-12-13"
@@ -76,15 +76,15 @@
         "value": 19116000.0,
         "date": "2026-04-05"
       },
-      "volume_avg": 7156839.63,
-      "latest_pct_usable": 36.7
+      "volume_avg": 7155598.95,
+      "latest_pct_usable": 36.8
     },
     "Osento": {
-      "points": 3257,
+      "points": 3261,
       "first_date": "2018-01-01",
-      "last_date": "2026-12-18",
-      "latest_level_m": 435.7,
-      "latest_available_m3": 1140000.0,
+      "last_date": "2026-12-22",
+      "latest_level_m": 435.8,
+      "latest_available_m3": 1160000.0,
       "level_min": {
         "value": 428.5,
         "date": "2018-01-23"
@@ -93,7 +93,7 @@
         "value": 463.0,
         "date": "2023-06-27"
       },
-      "level_avg": 446.87,
+      "level_avg": 446.86,
       "volume_min": {
         "value": 850000.0,
         "date": "2024-08-17"
@@ -102,8 +102,8 @@
         "value": 17100000.0,
         "date": "2023-06-27"
       },
-      "volume_avg": 6281424.14,
-      "latest_pct_usable": 6.7
+      "volume_avg": 6275130.98,
+      "latest_pct_usable": 6.8
     }
   }
 }
