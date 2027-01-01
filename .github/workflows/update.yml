@@ -1,0 +1,157 @@
+name: Aggiorna dati e pubblica
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+    - cron: "17 17 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "index.html"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/update.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Verifica connessione a GESI
+        id: net
+        run: |
+          PROBE_URL="https://gesi.bonificacapitanata.it/api/v1/open_data/levels?date=2026-01-01"
+          if curl -fsS --max-time 10 "$PROBE_URL" | grep -q '"Occhito"'; then
+            echo "Connessione diretta a GESI funzionante."
+            echo "use_proxy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Connessione diretta non disponibile, avvio proxy Cloudflare WARP..."
+          for attempt in 1 2 3 4; do
+            docker rm -f warp >/dev/null 2>&1 || true
+            docker run -d --name warp \
+              --cap-add NET_ADMIN --cap-add SYS_ADMIN \
+              -p 1080:1080 \
+              caomingjun/warp@sha256:2891b92420a193a49c74cbd4387bee91f5c35fbc487fca8e8f739baed52c1d2b
+            connected=0
+            for i in $(seq 1 30); do
+              if curl -fsS --max-time 5 --socks5-hostname 127.0.0.1:1080 \
+                   https://www.cloudflare.com/cdn-cgi/trace | grep -q '^warp=on$'; then
+                connected=1
+                break
+              fi
+              sleep 2
+            done
+            if [ "$connected" -eq 1 ]; then
+              echo "Tentativo $attempt — WARP connesso:"
+              curl -sS --max-time 5 --socks5-hostname 127.0.0.1:1080 \
+                https://www.cloudflare.com/cdn-cgi/trace | grep -E '^(ip|loc|warp)=' || true
+              if curl -fsS --max-time 10 --socks5-hostname 127.0.0.1:1080 "$PROBE_URL" | grep -q '"Occhito"'; then
+                echo "GESI raggiungibile via WARP."
+                echo "use_proxy=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              echo "Tentativo $attempt — GESI ha rifiutato questo exit IP WARP, riprovo..."
+            else
+              echo "Tentativo $attempt — WARP non connesso."
+              docker logs warp || true
+            fi
+          done
+          echo "Impossibile raggiungere GESI dopo 4 tentativi WARP."
+          exit 1
+
+      - name: Scarica e ricostruisce i dati
+        env:
+          USE_WARP: ${{ steps.net.outputs.use_proxy }}
+        run: |
+          if [ "${USE_WARP:-}" = "true" ]; then
+            export HTTP_PROXY="socks5h://127.0.0.1:1080"
+            export HTTPS_PROXY="socks5h://127.0.0.1:1080"
+            export ALL_PROXY="socks5h://127.0.0.1:1080"
+          fi
+          bash scripts/run.sh
+
+      - name: Riepilogo download
+        if: always()
+        run: cat data/fetch_summary.json || true
+
+      - name: Carica riepilogo download
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fetch-summary
+          path: data/fetch_summary.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Salva i dati aggiornati nel repository
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica ai dati."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Aggiornamento dati $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepara il sito statico
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp -r assets _site/assets
+          cp data/levels.js data/levels.csv data/levels.xlsx _site/data/
+          touch _site/.nojekyll
+
+      - name: Configura Pages
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
+        uses: actions/configure-pages@v6
+
+      - name: Carica l'artefatto
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
